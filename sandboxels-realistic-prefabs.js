@@ -291,7 +291,7 @@ function placeBigHouse(x, y) {
     fillRect("rp_door", x - 2, y - 3, 5, 3);
 }
 
-elements.rp_house_tool = {
+addPrefabElement("rp_house_tool", {
     color: "#9d503d",
     name: "Realistic House",
     tool: function(pixel) {
@@ -303,9 +303,9 @@ elements.rp_house_tool = {
     category: "tools",
     canPlace: true,
     insulate: true
-};
+});
 
-elements.rp_city_tool = {
+addPrefabElement("rp_city_tool", {
     color: "#6e8e55",
     name: "Realistic City",
     tool: function(pixel) {
@@ -317,9 +317,9 @@ elements.rp_city_tool = {
     category: "tools",
     canPlace: true,
     insulate: true
-};
+});
 
-elements.rp_car_tool = {
+addPrefabElement("rp_car_tool", {
     color: "#1e5d88",
     name: "Realistic Car",
     tool: function(pixel) {
@@ -331,9 +331,9 @@ elements.rp_car_tool = {
     category: "tools",
     canPlace: true,
     insulate: true
-};
+});
 
-elements.rp_big_house_tool = {
+addPrefabElement("rp_big_house_tool", {
     color: "#7b5140",
     name: "Big House (10 Showers)",
     tool: function(pixel) {
@@ -345,9 +345,9 @@ elements.rp_big_house_tool = {
     category: "tools",
     canPlace: true,
     insulate: true
-};
+});
 
-elements.rp_shower_toggle = {
+addPrefabElement("rp_shower_toggle", {
     color: "#55b8d0",
     name: "Shower Switch",
     tool: function(pixel) {
@@ -360,5 +360,5 @@ elements.rp_shower_toggle = {
     category: "tools",
     canPlace: false,
     insulate: true
-};
+});
 })();
