@@ -1,7 +1,7 @@
 // Sandboxels mod: Realistic Prefabs
 // Adds a house, a small city, and a car as drawing tools.
 
-const prefabCategory = "tools";
+const prefabCategory = "solids";
 
 const prefabElements = {
     rp_brick: {
@@ -95,6 +95,27 @@ const prefabElements = {
         category: prefabCategory,
         state: "solid",
         density: 2400
+    },
+    rp_shower_off: {
+        color: ["#777f83", "#929a9e", "#62696d"],
+        behavior: behaviors.WALL,
+        category: "machines",
+        state: "solid",
+        density: 2400,
+        name: "Shower (off)"
+    },
+    rp_shower_on: {
+        color: ["#50c9e8", "#8ce7f5", "#37a9ce"],
+        behavior: behaviors.WALL,
+        category: "machines",
+        state: "solid",
+        density: 2400,
+        name: "Shower (on)",
+        tick: function(pixel) {
+            if (Math.random() < 0.6 && isEmpty(pixel.x, pixel.y + 1)) {
+                createPixel("water", pixel.x, pixel.y + 1);
+            }
+        }
     }
 };
 
@@ -206,6 +227,45 @@ function placeCity(x, y) {
     placeCar(x + 9, y);
 }
 
+function placeBigHouse(x, y) {
+    clearRect(x - 26, y - 43, 53, 45);
+
+    // Five-story shell, roof, and floors.
+    fillRect("rp_roof", x - 25, y - 43, 51, 2);
+    fillRect("rp_brick", x - 25, y - 41, 2, 42);
+    fillRect("rp_brick", x + 24, y - 41, 2, 42);
+    fillRect("rp_concrete", x - 25, y, 51, 2);
+
+    for (let floor = 1; floor < 5; floor++) {
+        const floorY = y - floor * 8;
+        fillRect("rp_concrete", x - 23, floorY, 47, 1);
+    }
+
+    // Two shower stalls on each floor.
+    for (let floor = 0; floor < 5; floor++) {
+        const floorY = y - floor * 8;
+        for (const showerX of [x - 18, x + 18]) {
+            fillRect("rp_concrete", showerX - 3, floorY - 6, 1, 6);
+            fillRect("rp_concrete", showerX + 3, floorY - 6, 1, 6);
+            fillRect("rp_glass", showerX - 2, floorY - 6, 1, 4);
+            fillRect("rp_glass", showerX + 2, floorY - 6, 1, 4);
+            fillRect("rp_wood", showerX - 1, floorY - 6, 3, 1);
+            createPixel("rp_shower_off", showerX, floorY - 5);
+            fillRect("rp_hubcap", showerX + 1, floorY - 4, 1, 1);
+        }
+    }
+
+    // Front windows and a centered entrance.
+    for (let floor = 0; floor < 5; floor++) {
+        const floorY = y - floor * 8;
+        fillRect("rp_glass", x - 11, floorY - 5, 5, 3);
+        fillRect("rp_wood", x - 11, floorY - 4, 5, 1);
+        fillRect("rp_glass", x + 7, floorY - 5, 5, 3);
+        fillRect("rp_wood", x + 7, floorY - 4, 5, 1);
+    }
+    fillRect("rp_door", x - 2, y - 3, 5, 3);
+}
+
 elements.rp_house_tool = {
     color: "#9d503d",
     name: "Realistic House",
@@ -233,6 +293,32 @@ elements.rp_car_tool = {
     name: "Realistic Car",
     tool: function(pixel) {
         placeCar(pixel.x, pixel.y);
+    },
+    category: "tools",
+    canPlace: false,
+    insulate: true
+};
+
+elements.rp_big_house_tool = {
+    color: "#7b5140",
+    name: "Big House (10 Showers)",
+    tool: function(pixel) {
+        placeBigHouse(pixel.x, pixel.y);
+    },
+    category: "tools",
+    canPlace: false,
+    insulate: true
+};
+
+elements.rp_shower_toggle = {
+    color: "#55b8d0",
+    name: "Shower Switch",
+    tool: function(pixel) {
+        if (pixel.element === "rp_shower_off") {
+            changePixel(pixel, "rp_shower_on");
+        } else if (pixel.element === "rp_shower_on") {
+            changePixel(pixel, "rp_shower_off");
+        }
     },
     category: "tools",
     canPlace: false,
