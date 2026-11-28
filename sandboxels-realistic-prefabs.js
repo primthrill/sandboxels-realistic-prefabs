@@ -120,8 +120,32 @@ const prefabElements = {
     }
 };
 
-for (const [name, definition] of Object.entries(prefabElements)) {
+function addPrefabElement(name, definition) {
+    const colors = Array.isArray(definition.color) ? definition.color : [definition.color];
+    const rgbColors = colors.map(color => {
+        const hex = color.slice(1);
+        const value = Number.parseInt(hex, 16);
+        return {
+            css: `rgb(${(value >> 16) & 255},${(value >> 8) & 255},${value & 255})`,
+            object: {
+                r: (value >> 16) & 255,
+                g: (value >> 8) & 255,
+                b: value & 255
+            }
+        };
+    });
+
+    definition.color = Array.isArray(definition.color)
+        ? rgbColors.map(color => color.css)
+        : rgbColors[0].css;
+    definition.colorObject = Array.isArray(definition.color)
+        ? rgbColors.map(color => color.object)
+        : rgbColors[0].object;
     elements[name] = definition;
+}
+
+for (const [name, definition] of Object.entries(prefabElements)) {
+    addPrefabElement(name, definition);
 }
 
 function clearRect(x, y, width, height) {
