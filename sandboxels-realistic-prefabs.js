@@ -1,6 +1,7 @@
 // Sandboxels mod: Realistic Prefabs
 // Adds a house, a small city, and a car as drawing tools.
 
+(() => {
 const prefabCategory = "solids";
 
 const prefabElements = {
@@ -324,3 +325,4 @@ elements.rp_shower_toggle = {
     canPlace: false,
     insulate: true
 };
+})();
