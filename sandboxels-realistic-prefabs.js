@@ -273,8 +273,11 @@ elements.rp_house_tool = {
     tool: function(pixel) {
         placeHouse(pixel.x, pixel.y);
     },
+    onPlace: function(pixel) {
+        placeHouse(pixel.x, pixel.y);
+    },
     category: "tools",
-    canPlace: false,
+    canPlace: true,
     insulate: true
 };
 
@@ -284,8 +287,11 @@ elements.rp_city_tool = {
     tool: function(pixel) {
         placeCity(pixel.x, pixel.y);
     },
+    onPlace: function(pixel) {
+        placeCity(pixel.x, pixel.y);
+    },
     category: "tools",
-    canPlace: false,
+    canPlace: true,
     insulate: true
 };
 
@@ -295,8 +301,11 @@ elements.rp_car_tool = {
     tool: function(pixel) {
         placeCar(pixel.x, pixel.y);
     },
+    onPlace: function(pixel) {
+        placeCar(pixel.x, pixel.y);
+    },
     category: "tools",
-    canPlace: false,
+    canPlace: true,
     insulate: true
 };
 
@@ -306,8 +315,11 @@ elements.rp_big_house_tool = {
     tool: function(pixel) {
         placeBigHouse(pixel.x, pixel.y);
     },
+    onPlace: function(pixel) {
+        placeBigHouse(pixel.x, pixel.y);
+    },
     category: "tools",
-    canPlace: false,
+    canPlace: true,
     insulate: true
 };
 
