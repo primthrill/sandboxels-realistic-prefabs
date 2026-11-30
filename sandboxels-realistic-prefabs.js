@@ -169,6 +169,12 @@ function fillRect(type, x, y, width, height) {
     }
 }
 
+function ensurePrefabPixelCapacity(requiredPixels) {
+    if (typeof maxPixelCount === "number" && Array.isArray(currentPixels)) {
+        maxPixelCount = Math.max(maxPixelCount, currentPixels.length + requiredPixels);
+    }
+}
+
 function drawLine(type, x1, y1, x2, y2) {
     const dx = Math.abs(x2 - x1);
     const sx = x1 < x2 ? 1 : -1;
@@ -253,6 +259,7 @@ function placeCity(x, y) {
 }
 
 function placeBigHouse(x, y) {
+    ensurePrefabPixelCapacity(1500);
     clearRect(x - 26, y - 43, 53, 45);
 
     // Five-story shell, roof, and floors.
